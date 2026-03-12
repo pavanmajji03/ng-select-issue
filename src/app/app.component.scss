@@ -1,0 +1,116 @@
+/* ================================================================
+   Page-level headings — mirrors original lbl_color / head_color
+   ================================================================ */
+
+.page-title {
+  color: #146FA4;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.field-hint {
+  color: #000;
+  display: inline-block;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ================================================================
+   Table column widths — matches original .width-* classes
+   ================================================================ */
+
+table {
+  width: 100%;
+
+  thead th {
+    background-color: #e8ecf1;
+    color: #204080;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  tbody tr {
+
+    .col-no       { width: 4%;  text-align: center; }
+    .col-field-name  { width: 27%; }
+    .col-field-type  { width: 23%; }
+    .col-categories  { width: 28%; }
+    .col-actions     { width: 18%; }
+
+    td {
+      vertical-align: middle;
+
+      /* ── ng-select rounded corners — mirrors .dropdownBox ── */
+      ::ng-deep .dropdownBox .ng-select-container {
+        border-radius: 7px !important;
+      }
+
+      /* ── Validation text ── */
+      .validation-msg {
+        font-size: 0.78rem;
+        color: #e0182d;
+        margin-top: 2px;
+
+        strong { color: #e0182d; }
+      }
+
+      /* ── Delete link ── */
+      a {
+        cursor: pointer;
+        color: #dc3545;
+        font-size: 0.83rem;
+        white-space: nowrap;
+
+        &:hover { color: #a71d2a; text-decoration: none; }
+
+        .table-btn-icon { margin-right: 4px; }
+      }
+
+      /* ── Toggle switch (kept for parity with original component) ── */
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 38px;
+        height: 5px;
+        vertical-align: middle;
+        margin-right: 10px;
+
+        input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+          position: absolute;
+          cursor: pointer;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background-color: #ccc;
+          transition: 0.4s;
+
+          &.round            { border-radius: 34px; }
+          &.round::before    { border-radius: 50%; }
+
+          &::before {
+            position: absolute;
+            content: "";
+            height: 13px;
+            width: 13px;
+            left: 0;
+            bottom: -4px;
+            background-color: #ccc;
+            transition: 0.4s;
+          }
+        }
+
+        input:checked + .slider              { background-color: #2196F3; }
+        input:focus   + .slider              { box-shadow: 0 0 1px #2196F3; }
+        input:checked + .slider::before {
+          transform: translateX(26px);
+          background-color: #2196F3;
+        }
+      }
+
+      .dodger-blue { color: #2196F3; }
+      .nobel       { color: #989696; }
+      .avoid-clicks { pointer-events: none !important; opacity: 0.5; }
+    }
+  }
+}

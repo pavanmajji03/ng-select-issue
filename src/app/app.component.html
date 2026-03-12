@@ -1,0 +1,148 @@
+<div class="container-fluid mt-3">
+  <div class="row">
+    <div class="col-12">
+
+      <h4 class="page-title">Parameter Template — Create Attributes</h4>
+      <p class="field-hint">* Define the parameter attributes for this template</p>
+
+      <div class="mb-2 d-flex gap-2">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="addRow()">
+          <i class="fa fa-plus" aria-hidden="true"></i> Add Field
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" (click)="validate()">
+          Validate
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="reset()">
+          Reset
+        </button>
+      </div>
+
+      <div class="table-responsive mt-2">
+        <table
+          class="display nowrap table table-hover table-striped table-bordered"
+          aria-describedby="parameter attributes table">
+
+          <thead>
+            <tr>
+              <th id="col-no">#</th>
+              <th id="col-field-name">Field Name</th>
+              <th id="col-field-type">Field Type</th>
+              <th id="col-categories">Categories</th>
+              <th id="col-actions">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @if (rows.length === 0) {
+              <tr>
+                <td colspan="5" class="text-center text-muted">No fields added.</td>
+              </tr>
+            }
+
+            @for (row of rows; track row.id) {
+              <tr>
+
+                <!-- Row number -->
+                <td class="col-no">{{ $index + 1 }}</td>
+
+                <!-- ── Field Name — ng-select single-select ──────────────── -->
+                <td class="col-field-name">
+                  <div [ngStyle]="{ 'margin-top': row.duplicate ? '12px' : '' }">
+                    <ng-select
+                      class="dropdownBox"
+                      bindLabel="label"
+                      bindValue="value"
+                    
+                      appendTo="body"
+                      placeholder="Select field name"
+                      [items]="fieldNameOptions"
+                      [clearable]="true"
+                      [multiple]="false"
+                      [(ngModel)]="row.fieldName"
+                      [ngClass]="row.duplicate || (validationFlag && !row.fieldName) ? 'validationClass' : ''"
+                      (ngModelChange)="onFieldNameChange(row)"
+                      [title]="row.fieldName ?? ''">
+                    </ng-select>
+                  </div>
+                  @if (validationFlag && !row.fieldName) {
+                    <div class="validation-msg">
+                      <strong>*</strong> Required.
+                    </div>
+                  }
+                  @if (row.duplicate) {
+                    <span class="validation-msg">
+                      <strong>*</strong> Field name must be unique.
+                    </span>
+                  }
+                </td>
+
+                <!-- ── Field Type — ng-select single-select ───────────────── -->
+                <td class="col-field-type">
+                  <ng-select
+                    class="dropdownBox"
+                    bindLabel="label"
+                    bindValue="value"
+                 
+                    appendTo="body"
+                    placeholder="Select field type"
+                    [items]="fieldTypeOptions"
+                    [clearable]="true"
+                    [multiple]="false"
+                    [(ngModel)]="row.fieldType"
+                    [ngClass]="validationFlag && !row.fieldType ? 'validationClass' : ''">
+                  </ng-select>
+                  @if (validationFlag && !row.fieldType) {
+                    <div class="validation-msg">
+                      <strong>*</strong> Required.
+                    </div>
+                  }
+                </td>
+
+                <!-- ── Categories — ng-select multi-select ────────────────── -->
+                <td class="col-categories">
+                  <ng-select
+                    class="dropdownBox"
+                    bindLabel="label"
+                    bindValue="value"
+                   
+                    appendTo="body"
+                    placeholder="Select categories"
+                    [items]="categoryOptions"
+                    [clearable]="true"
+                    [multiple]="true"
+                    [(ngModel)]="row.categories">
+                  </ng-select>
+                </td>
+
+                <!-- ── Actions ─────────────────────────────────────────────── -->
+                <td class="col-actions">
+                  <a (click)="removeRow($index)">
+                    <i class="fa fa-trash-o table-btn-icon" aria-hidden="true"></i>
+                    Delete
+                  </a>
+                </td>
+
+              </tr>
+            }
+
+          </tbody>
+        </table>
+      </div><!-- /table-responsive -->
+
+    </div>
+  </div>
+</div>
+
+<div class="col-md-3">
+  <ng-select
+  class="dropdownBox"
+  bindLabel="label"
+  bindValue="value"
+  appendTo="body"
+  placeholder="Select categories"
+  [items]="categoryOptions"
+  [clearable]="true"
+  [multiple]="true">
+</ng-select>
+</div>
